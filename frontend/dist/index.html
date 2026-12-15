@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<title>Sector Radar — Dashboard</title>
+  <script type="module" crossorigin src="./assets/index-BUn6bar0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DT4A-bgw.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo">
+      <svg width="30" height="30" viewBox="0 0 30 30"><rect x="2" y="16" width="6" height="12" rx="1.5" fill="#2563eb"/><rect x="11" y="9" width="6" height="19" rx="1.5" fill="#3b82f6"/><rect x="20" y="3" width="6" height="25" rx="1.5" fill="#60a5fa"/><path d="M4 12 L13 6 L22 8" stroke="#93c5fd" stroke-width="1.6" fill="none"/></svg>
+      <div><div style="font-size:13.5px;font-weight:700">Sector Radar</div>
+      <div style="font-size:10.5px;color:#7d92a0">Track. Analyse. Stay Ahead.</div></div>
+    </div>
+    <nav class="nav">
+      <a class="on" href="#kpiRow">🏠 Dashboard</a>
+      <a href="#rotPanel" title="deferred page in v0.1">📊 Sector Rotation</a>
+      <a href="#alertPanel">🔔 My Portfolio Alerts</a>
+      <a href="#expPanel" title="deferred page in v0.1">⚖️ Compare</a>
+      <a href="#basketPanel" title="deferred page in v0.1">📄 History &amp; Imports</a>
+      <a href="#" onclick="return false" title="deferred page in v0.1">⚙️ Settings</a>
+    </nav>
+    <div class="foot">
+      <div id="connStatus"><span class="dot"></span>Trading 212<br><span style="color:#22c55e">Connected</span></div>
+      <div class="autoref-row">
+        <select id="autoRef" title="Auto-refresh interval">
+          <option value="0">Off</option>
+          <option value="1440">24hr</option>
+          <option value="720">12hr</option>
+          <option value="360">6hr</option>
+          <option value="180">3hr</option>
+          <option value="60">1hr</option>
+          <option value="30">30min</option>
+        </select>
+        <div id="lastUpdated">Last Updated:<br>—</div>
+      </div>
+      <button class="refresh" id="refreshBtn">⟳ Refresh Now</button>
+    </div>
+  </aside>
+
+  <div>
+    <div class="top">
+      <div><h1>Portfolio Rotation Monitor</h1><p class="sub">Trading 212 holdings · RRG sector signals · v0.1</p></div>
+      <div class="wins" id="wins"></div>
+      <div class="live" id="liveBadge"><span class="dot"></span>Live Data</div>
+    </div>
+
+    <main>
+      <div class="kpis" id="kpiRow">
+        <div class="banner"><span>ℹ️</span><span id="bannerTxt"></span></div>
+      </div>
+
+      <div class="two">
+        <div class="panel">
+          <div class="phead"><span>🥧</span><h2>Your Pies</h2>
+            <div class="right"><button class="link" id="viewAll">View All →</button></div></div>
+          <div id="tiles"></div>
+        </div>
+        <div class="panel" id="basketPanel">
+          <div class="phead"><span>📈</span><h2 id="basketTitle">Basket</h2>
+            <div class="right">
+              <span class="drolab">Pie total</span>
+              <span class="selwrap"><select id="basketSel"></select><span class="linesw" id="basketSw" style="border-top-color:#f3f4f6"></span></span>
+              <span class="dd" id="overlayDD">
+                <button class="ddTrigger" id="overlayTrigger" type="button">
+                  <span id="overlayCur">Space ETF</span>
+                  <span class="ddswatch"></span>
+                  <span class="ddarrow">▾</span>
+                </button>
+                <div class="ddPanel" id="overlayPanel"></div>
+              </span>
+            </div></div>
+          <div class="legend" id="basketLegend"></div>
+          <div class="srcnote" id="basketSrc"></div>
+          <div id="basketChart"></div>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="panel" id="rotPanel">
+          <div class="phead"><span>📊</span><h2>Sector Rotation</h2>
+            <div class="right"><span class="badge" id="rrgBadge">RRG weekly</span></div></div>
+          <div class="rot2">
+            <div><h3 class="pos">Top 4 Sectors Gaining Strength</h3><div id="rotIn"></div></div>
+            <div><h3 class="neg">Top 4 Sectors Losing Strength</h3><div id="rotOut"></div></div>
+          </div>
+        </div>
+        <div class="panel" id="expPanel">
+          <div class="phead"><span>🎯</span><h2>Your Portfolio Rotation Exposure</h2>
+            <div class="right">Score <span class="badge">RRG-aligned</span></div></div>
+          <div class="exp">
+            <div id="donut"></div>
+            <div class="explist" id="explist"></div>
+            <div class="lists">
+              <div class="topies" id="topStrong"></div>
+              <div class="topies" id="topRisk"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="panel" id="lookPanel">
+          <div class="phead"><span>🔍</span><h2>True Exposure</h2>
+            <div class="right">Look-through <span class="badge">all pies</span></div></div>
+          <div class="lookthrough" id="lookthrough"></div>
+        </div>
+        <div class="panel" id="rrgMapPanel">
+          <div class="phead"><span>🧭</span><h2>RRG Rotation Map</h2>
+            <div class="right"><span class="badge">13-wk tail</span></div></div>
+          <div id="rrgMap"></div>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="panel">
+          <div class="phead"><span>📉</span><h2>Market Indicators</h2>
+            <div class="right">Key Futures &amp; Indicators <span class="badge" id="indsBadge">daily</span></div></div>
+          <div class="inds" id="inds"></div>
+        </div>
+        <div class="panel" id="alertPanel">
+          <div class="phead"><span>💡</span><h2>Alerts &amp; Insights</h2></div>
+          <div class="alerts" id="alerts"></div>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="panel">
+          <div class="phead"><span>📰</span><h2>Market News</h2>
+            <div class="right"><span class="badge" id="newsBadgeMarket">—</span></div></div>
+          <div class="news" id="newsMarket"></div>
+        </div>
+        <div class="panel">
+          <div class="phead"><span>🔔</span><h2>My Stocks News</h2>
+            <div class="right"><span class="badge" id="newsBadgeMine">top holdings</span></div></div>
+          <div class="news" id="newsMine"></div>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="panel" id="analyticsPanel">
+          <div class="phead"><span>🧩</span><h2>Pie Overlap &amp; P/L</h2>
+            <div class="right"><span class="badge">analytics</span></div></div>
+          <div class="analytics" id="analytics"></div>
+        </div>
+        <div class="panel" id="freshPanel">
+          <div class="phead"><span>⏱️</span><h2>Data Freshness</h2></div>
+          <div class="freshness" id="freshness"></div>
+        </div>
+      </div>
+
+      <footer class="note" id="footerNote"></footer>
+    </main>
+  </div>
+</div>
+</body>
+</html>

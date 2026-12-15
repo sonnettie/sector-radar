@@ -1,0 +1,142 @@
+{
+  "t212": {
+    "base_url": "https://live.trading212.com/api/v0",
+    "creds_file": "/home/hermes/.hermes/credentials/t212-api.md",
+    "pie_names_file": "/home/hermes/WorkingDirectory/documents/t212-pie-names.json",
+    "seed_snapshot": "/home/hermes/WorkingDirectory/documents/t212_snapshot.json",
+    "seed_ts": "2026-12-12T23:59Z"
+  },
+  "db_path": "/home/hermes/sector-radar/data/sector-radar.db",
+  "state_cache": "/home/hermes/sector-radar/data/state.json",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8730
+  },
+  "rrg": {
+    "benchmark": "SPY",
+    "sma_n": 13,
+    "sma_m": 13,
+    "transition_lookback": 4,
+    "price_range": "5y",
+    "sectors": {
+      "XLK": "Information Technology",
+      "XLC": "Communication Services",
+      "XLY": "Consumer Discretionary",
+      "XLP": "Consumer Staples",
+      "XLE": "Energy",
+      "XLI": "Industrials",
+      "XLB": "Materials",
+      "XLV": "Health Care",
+      "XLRE": "Real Estate",
+      "XLU": "Utilities",
+      "XLF": "Financials"
+    }
+  },
+  "overlays": {
+    "SPX": {
+      "symbol": "SPY",
+      "label": "S&P 500 ETF"
+    },
+    "NDX": {
+      "symbol": "QQQ",
+      "label": "Nasdaq 100 ETF"
+    },
+    "GOLD": {
+      "symbol": "GLD",
+      "label": "Gold ETF"
+    },
+    "OIL": {
+      "symbol": "XLE",
+      "label": "Energy ETF"
+    },
+    "SPACE": {
+      "symbol": "ARKX",
+      "label": "Space ETF"
+    },
+    "SEMI": {
+      "symbol": "SMH",
+      "label": "Semiconductor ETF"
+    },
+    "BOND": {
+      "symbol": "BND",
+      "label": "Bond ETF"
+    },
+    "QUANT": {
+      "symbol": "QTUM",
+      "label": "Quantum ETF"
+    },
+    "NONE": {
+      "symbol": null,
+      "label": "No overlay"
+    }
+  },
+  "indicators": [
+    {
+      "symbol": "ES=F",
+      "label": "S&P 500 Futures",
+      "inverse": false
+    },
+    {
+      "symbol": "NQ=F",
+      "label": "Nasdaq Futures",
+      "inverse": false
+    },
+    {
+      "symbol": "^VIX",
+      "label": "VIX",
+      "inverse": true
+    },
+    {
+      "symbol": "^TNX",
+      "label": "10Y Yield",
+      "inverse": false,
+      "pct_points": true
+    },
+    {
+      "symbol": "DX-Y.NYB",
+      "label": "Dollar Index",
+      "inverse": false
+    },
+    {
+      "symbol": "GC=F",
+      "label": "Gold",
+      "inverse": false
+    },
+    {
+      "symbol": "CL=F",
+      "label": "Oil",
+      "inverse": false
+    }
+  ],
+  "news": {
+    "market_feeds": [
+      "https://news.google.com/rss/search?q=stock%20market%20when:1d&hl=en-GB&gl=GB&ceid=GB:en",
+      "https://www.cnbc.com/id/100003114/device/rss/rss.html"
+    ],
+    "per_ticker_top_n": 6,
+    "max_items_per_panel": 6
+  },
+  "windows": [
+    "1h",
+    "4H",
+    "1D",
+    "1W",
+    "1M",
+    "3M",
+    "6M",
+    "1Y",
+    "5Y"
+  ],
+  "exposure": {
+    "aligned": 0.5,
+    "atrisk": -0.5
+  },
+  "rate_limits": {
+    "summary_min_interval": 1.0,
+    "positions_min_interval": 1.2,
+    "pies_min_interval": 1.2,
+    "history_min_interval": 3.2,
+    "backoff_base": 2.5,
+    "max_retries": 4
+  }
+}

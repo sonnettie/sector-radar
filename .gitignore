@@ -1,0 +1,9 @@
+# personal financial data + runtime artifacts — never commit
+data/
+node_modules/
+__pycache__/
+*.pyc
+*.log
+.venv/
+# stray artifact, not part of the app
+212 pies
